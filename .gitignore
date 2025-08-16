@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+
+# Serverless
+.serverless/
+node_modules/
+
+# Environment files
+.env
+.secrets
+
+# IDE
+.vscode/
+.idea/
