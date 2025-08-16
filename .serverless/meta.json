@@ -1,0 +1,84 @@
+{
+  "C:\\Users\\ashim\\OneDrive\\Documents\\serverless-email-api\\serverless.yml": {
+    "versionFramework": "4.18.0",
+    "servicePath": "C:\\Users\\ashim\\OneDrive\\Documents\\serverless-email-api\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "email-api",
+      "frameworkVersion": "3",
+      "provider": {
+        "name": "aws",
+        "runtime": "python3.8",
+        "stage": "dev",
+        "region": "us-east-1",
+        "environment": {
+          "EMAIL_PROVIDER": "${env:EMAIL_PROVIDER}",
+          "EMAIL_USER": "${env:EMAIL_USER}",
+          "EMAIL_PASSWORD": "<REDACTED>",
+          "EMAIL_FROM": "${env:EMAIL_FROM}"
+        }
+      },
+      "plugins": [
+        "serverless-offline",
+        "serverless-python-requirements"
+      ],
+      "custom": {
+        "pythonRequirements": {
+          "dockerizePip": "non-linux"
+        },
+        "serverless-offline": {
+          "httpPort": 5000
+        }
+      },
+      "functions": {
+        "sendEmail": {
+          "handler": "handler.send_email",
+          "events": [
+            {
+              "http": {
+                "path": "/send-email",
+                "method": "post",
+                "cors": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "python3.8",
+      "stage": "dev",
+      "region": "us-east-1",
+      "environment": {
+        "EMAIL_PROVIDER": "${env:EMAIL_PROVIDER}",
+        "EMAIL_USER": "${env:EMAIL_USER}",
+        "EMAIL_PASSWORD": "<REDACTED>",
+        "EMAIL_FROM": "${env:EMAIL_FROM}"
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": true,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: email-api\r\n\r\nframeworkVersion: '3'\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: python3.8\r\n  stage: dev\r\n  region: us-east-1\r\n  environment:\r\n    EMAIL_PROVIDER: ${env:EMAIL_PROVIDER}\r\n    EMAIL_USER: ${env:EMAIL_USER}\r\n    EMAIL_PASSWORD: ${env:EMAIL_PASSWORD}\r\n    EMAIL_FROM: ${env:EMAIL_FROM}\r\n\r\nplugins:\r\n  - serverless-offline\r\n  - serverless-python-requirements\r\n\r\ncustom:\r\n  pythonRequirements:\r\n    dockerizePip: non-linux\r\n  serverless-offline:\r\n    httpPort: 5000\r\n\r\nfunctions:\r\n  sendEmail:\r\n    handler: handler.send_email\r\n    events:\r\n      - http:\r\n          path: /send-email\r\n          method: post\r\n          cors: true",
+    "command": [
+      "login"
+    ],
+    "options": {},
+    "orgId": "f41a7814-5869-4e2c-8e4a-e6693b7191ac",
+    "orgName": "ashima18",
+    "userId": "0rSZBxg22GQBpG11d5",
+    "userName": "ashima18",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}

@@ -1,0 +1,38 @@
+service: email-api
+
+frameworkVersion: '4'
+
+provider:
+  name: aws
+  runtime: python3.8
+  stage: prod
+  region: us-east-1
+  environment:
+    EMAIL_PROVIDER: ${env:EMAIL_PROVIDER}
+    EMAIL_USER: ${env:EMAIL_USER}
+    EMAIL_PASSWORD: ${env:EMAIL_PASSWORD}
+    EMAIL_FROM: ${env:EMAIL_FROM}
+
+plugins:
+  - serverless-offline
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    dockerizePip: non-linux
+  serverless-offline:
+    noPrependStageInUrl: true
+    httpPort: 3000
+
+functions:
+  sendEmail:
+    handler: handler.send_email_handler  # Updated to match new handler name
+    events:
+      - http:
+          path: send-email
+          method: post
+          cors: true
+      - http:  # New test endpoint
+          path: test-smtp
+          method: get
+          cors: true
